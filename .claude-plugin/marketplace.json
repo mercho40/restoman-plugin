@@ -1,0 +1,17 @@
+{
+  "name": "restoman",
+  "owner": {
+    "name": "Restoman",
+    "email": "hola@restoman.com.ar"
+  },
+  "metadata": {
+    "description": "Restoman's plugin for Claude: run a restaurant's service, sales and menu on Restoman."
+  },
+  "plugins": [
+    {
+      "name": "restoman",
+      "source": "./",
+      "description": "Seguí el servicio de tu restaurante en Restoman desde Claude: agotados, pedidos para llevar, pausas y ventas."
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "name": "restoman",
+  "displayName": "Restoman",
+  "version": "1.0.0",
+  "description": "Seguí el servicio de tu restaurante en Restoman desde Claude: agotados, pedidos para llevar, pausas y ventas.",
+  "author": {
+    "name": "Restoman",
+    "email": "hola@restoman.com.ar",
+    "url": "https://restoman.com.ar"
+  },
+  "homepage": "https://docs.restoman.com.ar/guia/asistentes",
+  "repository": "https://github.com/mercho40/restoman-plugin",
+  "license": "MIT",
+  "keywords": ["restaurante", "argentina", "pedidos", "carta", "agotados", "ventas", "mercado-pago"],
+  "icon": "./icon.png",
+  "documentationUrl": "https://docs.restoman.com.ar/guia/asistentes",
+  "supportUrl": "https://restoman.com.ar/contacto",
+  "privacyPolicyUrl": "https://restoman.com.ar/privacidad",
+  "termsOfServiceUrl": "https://restoman.com.ar/terminos"
+}
