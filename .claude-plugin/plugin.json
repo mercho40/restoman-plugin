@@ -1,8 +1,8 @@
 {
   "name": "restoman",
   "displayName": "Restoman",
-  "version": "1.0.0",
-  "description": "Seguí el servicio de tu restaurante en Restoman desde Claude: agotados, pedidos para llevar, pausas y ventas.",
+  "version": "1.1.0",
+  "description": "Seguí el servicio de tu restaurante en Restoman desde Claude: agotados, pedidos para llevar, pausas, ventas y la carta en inglés.",
   "author": {
     "name": "Restoman",
     "email": "hola@restoman.com.ar",

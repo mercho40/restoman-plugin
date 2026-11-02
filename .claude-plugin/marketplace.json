@@ -11,7 +11,7 @@
     {
       "name": "restoman",
       "source": "./",
-      "description": "Seguí el servicio de tu restaurante en Restoman desde Claude: agotados, pedidos para llevar, pausas y ventas."
+      "description": "Seguí el servicio de tu restaurante en Restoman desde Claude: agotados, pedidos para llevar, pausas, ventas y la carta en inglés."
     }
   ]
 }
