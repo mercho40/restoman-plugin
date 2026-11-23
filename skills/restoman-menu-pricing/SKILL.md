@@ -12,6 +12,7 @@ Help the person decide about their carta; `context://restoman-rules` has the mon
 - `list_locations`, then `get_menu` for the location: categories in order, each dish with its price (integer centavos), its description, its option groups (with what each option adds) and whether it is sold out.
 - `get_sales` with `period: "month"` (or `week`) for that location: `bestSellers` and the totals. Only the five best sellers are named; say so before judging the rest.
 - Locations that share one carta show the same menu; their sales differ.
+- The carta and each category may carry `hours` (null: always): diners see them only then, and order from them only then. A lunch category with weak sales may just be short hours; weigh that before proposing to drop it.
 
 ## Draft
 
