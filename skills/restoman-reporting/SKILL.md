@@ -10,7 +10,7 @@ Answer with the owner's summary's own numbers, saying the period and the locatio
 ## Pick the tool
 
 - `get_sales` is the summary: `period` `today` (the current service day), `week` (the last 7 service days), `month` (the last 30) or `all`; `location` for one location, every location the person may read when left out. `back` steps back whole periods (`week` with `back: 1` is last week, the 7 service days before the last 7), compared with the whole span before it. It answers `current` (sales, orders, average ticket, kitchen seconds), `previous` (the same span before: for today, the same weekday last week; null for `all`), `buckets` (by hour, day or month) and `bestSellers` (the five most sold).
-- `list_orders` for one service day's orders (`date`, YYYY-MM-DD) when the question is about particular orders, not totals: "what did order 23 have", "who ordered after midnight". It answers at most 50.
+- `list_orders` for one service day's orders (`date`, YYYY-MM-DD, or `from` and `to` for several; `search` for a number or a name) when the question is about particular orders, not totals: "what did order 23 have", "who ordered after midnight". It answers at most 50.
 - `list_locations` to name the locations or find one's id.
 
 ## Read the numbers right
