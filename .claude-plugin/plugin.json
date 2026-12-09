@@ -1,7 +1,7 @@
 {
   "name": "restoman",
   "displayName": "Restoman",
-  "version": "1.3.0",
+  "version": "1.4.0",
   "description": "Seguí el servicio de tu restaurante en Restoman desde Claude: agotados, pedidos para llevar, reservas, pausas, ventas y la carta en inglés.",
   "author": {
     "name": "Restoman",

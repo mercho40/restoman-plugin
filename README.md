@@ -4,12 +4,12 @@
 
 ## Qué incluye
 
-- **El servidor MCP de Restoman** (`https://api.restoman.com.ar/mcp`): las herramientas para ver los locales, la carta y lo agotado, los pedidos para llevar, las reservas y las ventas, y, si lo permitís, marcar platos agotados, pausar los pedidos, traducir la carta y cambiar sus platos y precios.
+- **El servidor MCP de Restoman** (`https://api.restoman.com.ar/mcp`): las herramientas para ver los locales, la carta y lo agotado, los pedidos para llevar, las reservas y las ventas, y, si lo permitís, marcar platos agotados, pausar los pedidos, traducir la carta, cambiar sus platos y precios, y cancelar un pedido pagado y reembolsarlo.
 - **Cuatro skills** que le indican a Claude cómo usarlas:
 
 | Skill                   | Para qué sirve                                                                             |
 | ----------------------- | ------------------------------------------------------------------------------------------ |
-| `restoman-service-ops`  | El servicio de esta noche: qué está agotado, agotar o volver a ofrecer, pedidos, reservas, pausas. |
+| `restoman-service-ops`  | El servicio de esta noche: qué está agotado, agotar o volver a ofrecer, pedidos, cancelar y reembolsar, reservas, pausas. |
 | `restoman-reporting`    | Preguntas de ventas: cuánto se vendió, contra qué período, el ticket promedio, lo más vendido. |
 | `restoman-menu-pricing` | Revisar la carta y los precios, proponer cambios y, si se lo pedís, aplicarlos.            |
 | `restoman-menu-translation` | Traducir la carta al inglés: categorías, platos, descripciones y opciones.            |
@@ -22,6 +22,7 @@
    - "¿Qué está agotado en Palermo?"
    - "Agotá la provoleta hasta mañana."
    - "Pausá los pedidos 30 minutos."
+   - "Cancelá el pedido 14 de anoche, el cliente se arrepintió." (Primero te muestra el resumen; lo cancela solo si le decís que sí.)
    - "¿Cuánto vendimos esta semana contra la anterior?"
    - "Proponé una suba del 8% en los principales, redondeada."
    - "Traducí la carta al inglés."
@@ -32,16 +33,17 @@ Necesitás ser parte de un negocio en Restoman. La guía completa está en [docs
 
 - El plugin no ejecuta código en tu equipo: no tiene hooks, scripts ni servidores locales.
 - El único destino es el servidor MCP de Restoman en `api.restoman.com.ar`, operado por Restoman. Claude le envía el pedido de cada herramienta y recibe los datos del negocio que conectaste.
-- Actúa como vos: con lo que tu rol te permite en ese negocio y nada más, y solo con los permisos que marcaste al conectarlo. Las herramientas de lectura devuelven locales, la carta, lo agotado, los pedidos para llevar (con el nombre y las notas que escribió cada cliente), las reservas (sin el teléfono ni el email de quien reservó) y las ventas. Las de escritura marcan platos agotados o los vuelven a ofrecer, pausan o reanudan los pedidos para llevar, escriben la traducción de la carta (los textos, marcados como traducción automática en el panel), y cambian el precio de un plato, agregan uno o lo sacan de la carta; quedan en la actividad del negocio a tu nombre, «vía» Claude.
-- Nunca cobra, devuelve plata, ni cambia personas o roles. No pide DNI, CUIL ni CUIT.
+- Actúa como vos: con lo que tu rol te permite en ese negocio y nada más, y solo con los permisos que marcaste al conectarlo. Las herramientas de lectura devuelven locales, la carta, lo agotado, los pedidos para llevar (con el nombre y las notas que escribió cada cliente), las reservas (sin el teléfono ni el email de quien reservó) y las ventas. Las de escritura marcan platos agotados o los vuelven a ofrecer, pausan o reanudan los pedidos para llevar, escriben la traducción de la carta (los textos, marcados como traducción automática en el panel), cambian el precio de un plato, agregan uno o lo sacan de la carta, y cancelan un pedido pagado y lo reembolsan; quedan en la actividad del negocio a tu nombre, «vía» Claude.
+- Cancelar y reembolsar va en dos pasos: Claude te muestra un resumen (el pedido, el nombre del cliente, el local, cómo se pagó y cómo se devuelve) y lo hace solo cuando le decís que sí, dentro de los 5 minutos. Lo que se cobró en el local lo devolvés vos ahí.
+- Nunca cobra, devuelve una parte de un pedido, ni cambia personas o roles. No pide DNI, CUIL ni CUIT.
 - Desconectalo cuando quieras desde el panel, en **Mi cuenta**, «Asistentes conectados»: deja de poder usar Restoman al instante.
 - El tratamiento de datos se rige por la [política de privacidad](https://restoman.com.ar/privacidad) y los [términos](https://restoman.com.ar/terminos) de Restoman.
 
 ## English
 
-Restoman is restaurant software from Argentina: the menu and takeaway orders paid with Mercado Pago, the counter, the kitchen and the sales. This plugin connects Claude to the Restoman MCP server at `https://api.restoman.com.ar/mcp` and adds four skills: tonight's service (sold-out dishes, orders, pausing takeaway orders), sales reports, drafting menu and price changes and, when the person asks, applying them, and translating the menu's text into English.
+Restoman is restaurant software from Argentina: the menu and takeaway orders paid with Mercado Pago, the counter, the kitchen and the sales. This plugin connects Claude to the Restoman MCP server at `https://api.restoman.com.ar/mcp` and adds four skills: tonight's service (sold-out dishes, orders, canceling and refunding one, pausing takeaway orders), sales reports, drafting menu and price changes and, when the person asks, applying them, and translating the menu's text into English.
 
-The plugin runs no local code. Its only destination is the Restoman MCP server, operated by Restoman, which you sign in to with your email and a one-time code through OAuth, choosing one business and what the connection may do. It acts as you, within your role there. Read tools return the business's locations, menu, sold-out state, takeaway orders (with the names and notes diners wrote), bookings (without the booker's phone or email) and sales. Write tools mark dishes sold out or back on sale, pause or resume takeaway orders, write the menu's translation (its text, marked as an automatic translation in the dashboard), and change a dish's price, add a dish or take one off the menu, recorded in the business's activity under your name, via Claude. It never takes payments, gives refunds, or changes people or roles, and never asks for government identifiers. Disconnect it any time in the dashboard, in **Mi cuenta**, under "Asistentes conectados". See the [privacy policy](https://restoman.com.ar/en/privacidad) and [terms](https://restoman.com.ar/en/terminos).
+The plugin runs no local code. Its only destination is the Restoman MCP server, operated by Restoman, which you sign in to with your email and a one-time code through OAuth, choosing one business and what the connection may do. It acts as you, within your role there. Read tools return the business's locations, menu, sold-out state, takeaway orders (with the names and notes diners wrote), bookings (without the booker's phone or email) and sales. Write tools mark dishes sold out or back on sale, pause or resume takeaway orders, write the menu's translation (its text, marked as an automatic translation in the dashboard), change a dish's price, add a dish or take one off the menu, and cancel a paid order and refund it, recorded in the business's activity under your name, via Claude. Canceling and refunding takes two steps: Claude shows you a summary (the order, the customer's first name, the location, how it was paid and how it goes back) and goes ahead only once you say yes, within 5 minutes. It never takes payments, refunds part of an order, or changes people or roles, and never asks for government identifiers. Disconnect it any time in the dashboard, in **Mi cuenta**, under "Asistentes conectados". See the [privacy policy](https://restoman.com.ar/en/privacidad) and [terms](https://restoman.com.ar/en/terminos).
 
 Install it in Claude Code with `/plugin marketplace add mercho40/restoman-plugin`, then `/plugin install restoman@restoman`.
 
