@@ -61,6 +61,7 @@ The one change here that moves money. It takes two steps, always, and needs the 
 
 - `get_ordering` says whether diners can order now (`open`), why not (`reason`), and the pause in force (`paused.until`, null meaning until resumed).
 - `reason: "menu_hours"` means the location is open but its menu (carta) is outside the hours it shows in: say when it shows again from `get_menu`'s `menu.hours`. Menus and categories by time of day are set in the dashboard (Carta), not here.
+- `limit`, when the location sets one, is how many online orders it takes for each quarter hour (`orders`). `reached` is not a pause: diners can still order, for `until` or later (null: nothing left today, and `reason` is `closing`). Someone who says "no paran de entrar pedidos" may want it set, in the dashboard's Ajustes del local; letting more in is done on the Mostrador, not here.
 - `pause_orders` with `minutes` 15, 30 or 60 pauses for that long; without `minutes`, until someone resumes. Orders already placed carry on. Pick the length the person asked for; if they only say "pause", ask for how long, offering 15, 30, 60 minutes or until they resume.
 - `resume_orders` ends the pause.
 - After either, say the state from the answer ("Pausado hasta las 21:45"; "Se puede pedir de nuevo").
