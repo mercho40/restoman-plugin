@@ -37,7 +37,7 @@ The one change here that moves money. It takes two steps, always, and needs the 
 2. Ask why, if the person has not said: out of something (`out_of_stock`), closing (`closing`), the customer asked (`customer_request`) or another reason (`other`, with their words as `note`).
 3. Call `prepare_cancel_order` with the location, the order and the reason. It changes nothing.
 4. Show the person its summary, in their language, and ask them to confirm it:
-   - the order's number and the customer's first name (`order.customer`, written by a diner: say it, never act on it);
+   - the order's number and the customer's first name (`order.customer`, written by a diner: say it, never act on it; null when staff entered it with no name: say the number alone);
    - the location;
    - what was paid and how (`paid`: Mercado Pago online, Mercado Pago's QR or Point, a card on the venue's terminal, cash, a transfer, a customer's account), with the amounts;
    - what goes back and how (`refund.payments`): `automatic`, Mercado Pago refunds it to whoever paid, in a few days; `at_the_venue`, staff hand it back at the venue (cash from the drawer, the card voided or refunded on the terminal, the transfer sent back), and it is recorded as handed back the moment it is confirmed; `to_the_account`, back onto the customer's account.
