@@ -30,7 +30,7 @@ Diners who open a Restoman menu in English (the diner's `/en` pages) see each ro
 
 ## Hand over
 
-- Say how many rows were written, kept and left, and where to check them: dashboard, **Carta**, the menu, **Traducir** (its **Automáticas** filter lists what you wrote). The Guía explains it: https://docs.restoman.com.ar/guia/traducir.
+- Say how many rows were written, kept and left, and where to check them: dashboard, **Carta**, the menu, **⋮ › Traducir** (its **Automáticas** filter lists what you wrote). The Guía explains it: https://docs.restoman.com.ar/guia/traducir.
 - Without `menu:translate` (`insufficient_scope`), offer the translations as a table for the person to enter under **Traducir**, or to connect again allowing "Traducir la carta".
 
 ## Rules
