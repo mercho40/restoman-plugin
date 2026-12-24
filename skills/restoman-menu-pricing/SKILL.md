@@ -13,7 +13,7 @@ Help the person decide about their carta; `context://restoman-rules` has the mon
 - `get_sales` with `period: "month"` (or `week`) for that location: `bestSellers` and the totals. Only the five best sellers are named; say so before judging the rest.
 - Locations that share one carta show the same dishes, but for those one of them doesn't sell: `get_menu` names them apart there, in `notSold`, and `list_products` says where each isn't sold (`notSoldAt`). A location may also have its own price for a dish: `get_menu`'s `price` is the one in force there, and `menuPrice`, when it is not null, is the carta's. Compare prices location by location; their sales differ too.
 - The carta and each category may carry `hours` (null: always): diners see them only then, and order from them only then. A lunch category with weak sales may just be short hours; weigh that before proposing to drop it.
-- `list_products` finds a dish by name across every menu, and with `archived: true` the ones taken off.
+- `list_products` finds a dish by name or exact barcode across every menu, and with `archived: true` the ones taken off.
 
 ## Draft
 
@@ -26,7 +26,7 @@ Help the person decide about their carta; `context://restoman-rules` has the mon
 
 - Only on an exact request ("subí la milanesa a $ 13.000") or after the person approves the table you drafted. Analysis never becomes a change.
 - `set_price` with the dish's id and the new price in centavos, one dish a call; for a table, one call per row the person approved. Then `get_menu` once and report what changed. It sets the carta's price: a location with its own price for the dish keeps it, and that is changed on the location's **Agotados** board in the dashboard.
-- `create_product` with the name, the price, the description the person gave and the categories' ids from `get_menu`. Make it once; if the answer is unclear, look for it with `list_products` before calling again. Options, photos and dietary marks are set in the dashboard.
+- `create_product` with the name, the price, the description the person gave and the categories' ids from `get_menu`. Make it once; if the answer is unclear, look for it with `list_products` before calling again. Barcodes, options, photos and dietary marks are set in the dashboard.
 - `set_product_archived` with `archived: true` takes a dish off every menu of every location; `false` brings it back. Tonight's shortage is `set_sold_out` at one location instead (restoman-service-ops). To stop selling a dish at one location and not the others, or sell it there again, the person uses the dashboard: the dish's page, **Se vende en**.
 - Every change shows to diners at once, and is recorded in the business's activity under the person's name, via this agent.
 - Without `menu:write` (`insufficient_scope`), hand the draft over: dashboard, **Carta**, each dish's page, or connect again allowing it. A refusal naming `MISSING_PERMISSION` means the person's role does not change the menu (a manager's does not): say so.
