@@ -27,7 +27,7 @@ Answer with the owner's summary's own numbers, saying the period and the locatio
 - A change is `current` against `previous`; say both figures and the percentage, and which span `previous` is ("vs. el jueves pasado").
 - The methods are what each order was paid with, not a cash count: the register and what is in the drawer are another matter.
 - Sales and money differ: `get_sales` leaves out tips and canceled orders, `list_payments` counts every payment on the day it came in, tips included, and shows a canceled order's payment with its refund. Say which one a figure is.
-- Kitchen time is seconds from payment (or the print time of one with a pickup time that day) to "ready". Orders for another day are left out of it, and are sales only the day they are charged.
+- Kitchen time is seconds from payment (or the print time of one with a pickup time that day) to "ready". Orders for another day are left out of it. One staff took is a sale the day it is charged; one a customer paid from their phone, a sale of the day it is for, though its payment came in the day it was ordered.
 
 ## Rules
 
