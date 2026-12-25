@@ -10,7 +10,7 @@ Help the person decide about their carta; `context://restoman-rules` has the mon
 ## Gather
 
 - `list_locations`, then `get_menu` for the location: categories in order, each dish with its price (integer centavos), its description, its option groups (with what each option adds) and whether it is sold out.
-- `get_sales` with `period: "month"` (or `week`) for that location: `bestSellers` and the totals. Only the five best sellers are named; say so before judging the rest.
+- `get_product_sales` for that location (the last 30 days when no days are given): what each dish sold, those that sold none at 0. `sort: "least"` starts with what sells least.
 - Locations that share one carta show the same dishes, but for those one of them doesn't sell: `get_menu` names them apart there, in `notSold`, and `list_products` says where each isn't sold (`notSoldAt`). A location may also have its own price for a dish: `get_menu`'s `price` is the one in force there, and `menuPrice`, when it is not null, is the carta's. Compare prices location by location; their sales differ too.
 - The carta and each category may carry `hours` (null: always): diners see them only then, and order from them only then. A lunch category with weak sales may just be short hours; weigh that before proposing to drop it.
 - `list_products` finds a dish by name or exact barcode across every menu, and with `archived: true` the ones taken off.
