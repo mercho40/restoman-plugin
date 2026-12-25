@@ -5,7 +5,7 @@ description: Review a Restoman restaurant's menu and prices and draft changes - 
 
 # Restoman: the menu and its prices
 
-Help the person decide about their carta; `context://restoman-rules` has the money and time rules. Start with a draft. Apply it only when the person asks for that change, and only with the `menu:write` permission.
+Help the person decide about their carta; `context://restoman-rules` (or `get_rules`, the same text) has the money and time rules. Start with a draft. Apply it only when the person asks for that change, and only with the `menu:write` permission.
 
 ## Gather
 
@@ -25,7 +25,7 @@ Help the person decide about their carta; `context://restoman-rules` has the mon
 ## Apply
 
 - Only on an exact request ("subí la milanesa a $ 13.000") or after the person approves the table you drafted. Analysis never becomes a change.
-- `set_price` with the dish's id and the new price in centavos, one dish a call; for a table, one call per row the person approved. Then `get_menu` once and report what changed. It sets the carta's price: a location with its own price for the dish keeps it, and that is changed on the location's **Agotados** board in the dashboard.
+- `set_price` with the dish's id and the new price in centavos, one dish a call; for a table, one call per row the person approved. Then `get_menu` once and report what changed. A price ten times today's or more, or a tenth of it or less, is refused: it is usually pesos sent as centavos. If it is right, tell the person both prices and, on their yes, call again with `meant: true`. It sets the carta's price: a location with its own price for the dish keeps it, and that is changed on the location's **Agotados** board in the dashboard.
 - `create_product` with the name, the price, the description the person gave and the categories' ids from `get_menu`. Make it once; if the answer is unclear, look for it with `list_products` before calling again. Barcodes, options, photos and dietary marks are set in the dashboard.
 - `set_product_archived` with `archived: true` takes a dish off every menu of every location; `false` brings it back. Tonight's shortage is `set_sold_out` at one location instead (restoman-service-ops). To stop selling a dish at one location and not the others, or sell it there again, the person uses the dashboard: the dish's page, **Se vende en**.
 - Every change shows to diners at once, and is recorded in the business's activity under the person's name, via this agent.

@@ -5,7 +5,7 @@ description: Answer sales questions about a Restoman restaurant from the product
 
 # Restoman: sales and reports
 
-Answer with the owner's summary's own numbers, saying the period and the locations they cover. Read `context://restoman-rules` when the money or time rules matter.
+Answer with the owner's summary's own numbers, saying the period and the locations they cover. Read `context://restoman-rules` (or `get_rules`, the same text) when the money or time rules matter.
 
 ## Pick the tool
 

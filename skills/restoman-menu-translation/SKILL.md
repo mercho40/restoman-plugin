@@ -5,7 +5,7 @@ description: Translate a Restoman restaurant's menu into English (or another of 
 
 # Restoman: the menu in another language
 
-Diners who open a Restoman menu in English (the diner's `/en` pages) see each row's translation where there is one, and the Spanish the restaurant wrote where there is none. Read `context://restoman-rules` once before the first change.
+Diners who open a Restoman menu in English (the diner's `/en` pages) see each row's translation where there is one, and the Spanish the restaurant wrote where there is none. Read `context://restoman-rules` (or `get_rules`, the same text) once before the first change.
 
 ## Gather
 

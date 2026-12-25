@@ -1,11 +1,21 @@
 ---
 name: restoman-service-ops
-description: Run tonight's service at a Restoman restaurant from the product MCP - what is sold out, marking dishes or options sold out and back, the takeaway orders that came in, the orders taken for another day and what to make for them, canceling a paid order and refunding it, the day's bookings, what stock is low and what a dish is made of, and pausing or resuming takeaway orders. Use when someone at the restaurant asks what is sold out, to mark something sold out, how many orders came in or which are waiting, what is ordered for Saturday or what to make tomorrow, to cancel an order and give the money back, how many bookings there are tonight or who hasn't come, or to stop or reopen takeaway orders. Not for sales totals or comparisons (restoman-reporting) nor for menu or price changes (restoman-menu-pricing).
+description: Run tonight's service at a Restoman restaurant from the product MCP - what needs somebody now, what is sold out, marking dishes or options sold out and back, the takeaway orders that came in, the orders taken for another day and what to make for them, canceling a paid order and refunding it, the day's bookings, what stock is low and what a dish is made of, and pausing or resuming takeaway orders. Use when someone at the restaurant asks what is pending or what is sold out, to mark something sold out, how many orders came in or which are waiting, what is ordered for Saturday or what to make tomorrow, to cancel an order and give the money back, how many bookings there are tonight or who hasn't come, or to stop or reopen takeaway orders. Not for sales totals or comparisons (restoman-reporting) nor for menu or price changes (restoman-menu-pricing).
 ---
 
 # Restoman: tonight's service
 
-Help the person keep the service running: the menu matching the kitchen, and the takeaway orders under control. Read `context://restoman-rules` once before the first change.
+Help the person keep the service running: the menu matching the kitchen, and the takeaway orders under control. Read `context://restoman-rules` (or `get_rules`, the same text) once before the first change.
+
+## What needs somebody now
+
+- "What needs me?", "is anything pending?", or a shift that starts: `get_attention`, once, with no location. It covers every open restaurant the person works at: tables calling or asking for the bill, orders to accept or not printed, a pause in force, orders whose day went by, tabs open since another day, invoices ARCA refused, suppliers' bills due and low stock.
+- Say them in the order they come, the most pressing first, with the location when there are several, how long (`minutes`) and the link to its `screen`. Suggest what a tool here can do (resuming orders, marking a dish sold out); do it only when asked.
+- `notChecked` is what was left out, by the person's role, by what the connection may read or, for `stock`, by the business's plan. With nothing waiting, say so of what was checked, and name what wasn't.
+
+## How something is done
+
+- "How do I…?" about the dashboard: `search_guide`, then `read_guide`, and answer from the guide with the link in `screens` (the one of their location). The same for what no tool here does: say where it is done, with its link, never from memory.
 
 ## Find the location
 
