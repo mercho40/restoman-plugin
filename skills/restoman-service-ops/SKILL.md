@@ -1,6 +1,6 @@
 ---
 name: restoman-service-ops
-description: Run tonight's service at a Restoman restaurant from the product MCP - what is sold out, marking dishes or options sold out and back, the takeaway orders that came in, the orders taken for another day and what to make for them, canceling a paid order and refunding it, the day's bookings, and pausing or resuming takeaway orders. Use when someone at the restaurant asks what is sold out, to mark something sold out, how many orders came in or which are waiting, what is ordered for Saturday or what to make tomorrow, to cancel an order and give the money back, how many bookings there are tonight or who hasn't come, or to stop or reopen takeaway orders. Not for sales totals or comparisons (restoman-reporting) nor for menu or price changes (restoman-menu-pricing).
+description: Run tonight's service at a Restoman restaurant from the product MCP - what is sold out, marking dishes or options sold out and back, the takeaway orders that came in, the orders taken for another day and what to make for them, canceling a paid order and refunding it, the day's bookings, what stock is low and what a dish is made of, and pausing or resuming takeaway orders. Use when someone at the restaurant asks what is sold out, to mark something sold out, how many orders came in or which are waiting, what is ordered for Saturday or what to make tomorrow, to cancel an order and give the money back, how many bookings there are tonight or who hasn't come, or to stop or reopen takeaway orders. Not for sales totals or comparisons (restoman-reporting) nor for menu or price changes (restoman-menu-pricing).
 ---
 
 # Restoman: tonight's service
@@ -22,6 +22,14 @@ Help the person keep the service running: the menu matching the kitchen, and the
 - The dishes of its carta that a location doesn't sell are in `get_menu`'s `notSold`, not among its categories. `set_sold_out` does not bring it back: the owner, an admin or the location's manager does, in the dashboard, on the location's **Agotados** or the dish's page.
 - A category with `shownNow: false` is outside its hours (`hours`, on the location's clock): its dishes cannot be ordered from it now, sold out or not. Say so if the person asks why a dish is missing for diners.
 - Its answer is what is sold out now: confirm from it, in a sentence ("Listo: la milanesa napolitana queda agotada hasta mañana a las 22:00").
+
+## Stock
+
+- `get_stock` with no location answers what is low, ran out or was marked "Falta comprar" at each open restaurant: that is "what do I have to buy?". One with `prepared` true is made in the kitchen, not bought: say it has to be made. With a `location`, everything there; `search` for one ingredient. Needs the `stock:read` permission.
+- Quantities are in g, ml or units: say kilos and litres from a thousand up. `daysLeft` is how long it lasts at the last 7 days' pace; `onItsWay` is already ordered, so say it before telling anyone to buy.
+- `countedAt` null, or long ago: say the figure may be off, and that counting is done in the dashboard, in **Stock**.
+- An ingredient ran out: `get_recipe` with its `ingredient` id names the dishes and options that use it, and the prepared ingredients made with it (`prepared`): ask again with each one's id for the dishes that use those. Offer to mark them sold out; mark them only when asked.
+- No costs come here. Buying, counting and waste are recorded in the dashboard.
 
 ## Orders
 
